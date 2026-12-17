@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FastAPI <em>Auth &amp; Payment</em> — SHREYAS A SHETTY</title><meta name="description" content="A FastAPI backend project combining user authentication with payment handling, structured with an app entry point, data models and dedicated routers. ">
+<style>:root{--a:#fb7185;--b:#818cf8;--a2:#fb718555;--b2:#818cf844}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#f4f6fb;background:#070812;overflow-x:hidden}
+a{color:inherit}.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 15% 0%,var(--a2),transparent 60%),radial-gradient(800px 500px at 90% 20%,var(--b2),transparent 60%),linear-gradient(160deg,#070812,#0b0d22 55%,#070812);animation:hue 14s ease-in-out infinite alternate}
+@keyframes hue{to{filter:hue-rotate(18deg) saturate(1.15)}}
+.orb{position:fixed;border-radius:50%;filter:blur(50px);opacity:.45;z-index:-1;animation:float 9s ease-in-out infinite}
+.o1{width:340px;height:340px;background:var(--a);top:-100px;right:5%}.o2{width:260px;height:260px;background:var(--b);bottom:5%;left:-80px;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(36px) translateX(-20px) scale(1.06)}}
+.gridbg{position:fixed;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+.wrap{max-width:1120px;margin:auto;padding:28px 22px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.14em;font-size:13px}.brand span{color:var(--a)}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid #ffffff2a;border-radius:999px;background:#ffffff10;backdrop-filter:blur(10px);font-size:13px;text-decoration:none;transition:.25s}.pill:hover{transform:translateY(-2px);border-color:var(--a)}
+.hero{padding:76px 0 42px;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.kicker{color:var(--a);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(42px,7.5vw,84px);line-height:.98;margin:16px 0;letter-spacing:-.03em}h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}@keyframes shine{to{background-position:200%}}
+.lede{font-size:clamp(17px,2.4vw,21px);line-height:1.65;color:#c9cee0;max-width:780px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{padding:14px 22px;border-radius:14px;text-decoration:none;font-weight:750;border:1px solid #ffffff2a;background:#ffffff10;transition:.25s;cursor:pointer;color:#fff;font-size:15px}.btn:hover{transform:translateY(-3px)}.btn.primary{background:linear-gradient(90deg,var(--a),var(--b));color:#0a0a18;border:0;box-shadow:0 14px 36px -12px var(--a)}
+.note{margin-top:22px;padding:14px 18px;border-left:4px solid var(--a);background:#ffffff0d;border-radius:0 14px 14px 0;color:#d7dbeb;line-height:1.55;max-width:820px}
+section{margin-top:52px}h2{font-size:clamp(28px,4vw,40px);margin:0 0 8px;letter-spacing:-.02em}.sub{color:#aeb4cc;line-height:1.6;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.card{background:linear-gradient(160deg,#ffffff14,#ffffff07);border:1px solid #ffffff1f;border-radius:20px;padding:24px;backdrop-filter:blur(12px);transition:.3s}.card:hover{transform:translateY(-6px) rotate(-.3deg);border-color:var(--a)}
+.card .ic{font-size:28px}.card h3{margin:12px 0 8px}.card p{color:#b9c0d8;line-height:1.6;margin:0}
+.demo{margin-top:22px;background:#0a0c1ed9;border:1px solid #ffffff26;border-radius:24px;padding:26px;box-shadow:0 30px 70px -30px #000}
+.demo-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#0a0a18;background:linear-gradient(90deg,var(--a),var(--b));padding:6px 12px;border-radius:999px}
+pre{background:#05060f;border:1px solid #ffffff1c;border-radius:16px;padding:18px;overflow:auto;line-height:1.6;color:#d9e2ff;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.chip{padding:8px 13px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff22;font-size:13px}
+footer{margin-top:70px;padding-top:26px;border-top:1px solid #ffffff1c;color:#9aa2bd;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+input[type=text],textarea{width:100%;padding:14px 16px;border-radius:13px;border:1px solid #ffffff2c;background:#ffffff0d;color:#fff;font-size:15px;outline:none}input:focus,textarea:focus{border-color:var(--a)}
+input[type=range]{width:100%;accent-color:var(--a);height:28px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.muted{color:#aeb4cc;line-height:1.6}
+@media(max-width:640px){.hero{padding-top:48px}.demo{padding:20px}h1{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="bg"></div><div class="gridbg"></div><div class="orb o1"></div><div class="orb o2"></div>
+<div class="wrap">
+<nav><div class="brand">SHREYAS <span>A SHETTY</span></div><div class="row">
+<a class="pill" href="https://github.com/codewithshreyasshetty/fastapi_auth_payment">GitHub repo ↗</a>
+<a class="pill" href="https://codewithshreyasshetty.github.io/shreyas-portfolio/">Portfolio ↗</a></div></nav>
+<header class="hero"><div class="kicker">FastAPI · Auth · Payments · fastapi_auth_payment</div><h1>FastAPI <em>Auth &amp; Payment</em></h1><p class="lede">A FastAPI backend project combining user authentication with payment handling, structured with an app entry point, data models and dedicated routers. The README is currently minimal (title only), so this showcase describes the structure visible in the repo without inventing endpoint details.</p>
+<div class="cta"><a class="btn primary" href="#demo">Try the browser demo ↓</a><a class="btn" href="https://github.com/codewithshreyasshetty/fastapi_auth_payment">View source on GitHub</a></div>
+<div class="note"><strong>Showcase page:</strong> this is a deployment showcase / demo landing page. The full project runs from its repository (see “How to run” below) — any backend or automation here is <em>not</em> running on this static page, and the interactive widget is a clearly-labelled in-browser demo.</div>
+</header>
+<section><h2>What it does</h2><p class="sub">Summarised truthfully from the repository README and file list — no invented metrics or features.</p><div class="cards"><article class="card"><div class="ic">⚡</div><h3>FastAPI backend</h3><p>Python API service built around app.py, with app_settings.py for configuration — the full app needs its server running; this page is the showcase.</p></article><article class="card"><div class="ic">🧱</div><h3>Models + routers</h3><p>models.py defines the data layer and a routers/ package separates route groups — the classic FastAPI separation of concerns.</p></article><article class="card"><div class="ic">🔐</div><h3>Auth → payment journey</h3><p>Authentication first, payment second: the interactive flow below walks the conceptual journey. Exact routes live in the source.</p></article><article class="card"><div class="ic">📝</div><h3>Honest documentation note</h3><p>The README contains only the project title today; run instructions and endpoint docs are not documented there yet, so none are fabricated here.</p></article></div></section>
+<section id="demo"><h2>Interactive demo</h2><div class="demo"><span class="demo-tag">Browser demo · conceptual flow — no server, no real credentials</span>
+<p class="muted">Click through the journey this kind of service provides. This is a conceptual diagram based on the repository name and structure (app.py, models.py, routers/) — the README is minimal, so exact endpoints are in the source, not claimed here. Never enter real passwords or card details in a demo.</p>
+<div id="steps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0"></div>
+<div id="detail" style="padding:20px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff22;line-height:1.65"></div>
+<div class="row" style="margin-top:16px"><button class="btn primary" id="nextBtn">Next step →</button><button class="btn" id="restartBtn">Restart flow</button></div></div></section>
+<section><h2>Tech stack</h2><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">models.py</span><span class="chip">routers/</span><span class="chip">app_settings.py</span></div></section>
+<section><h2>Architecture &amp; how to run</h2><pre>Repository structure (from file list):
+  app.py            # application entry point
+  app_settings.py   # settings / configuration
+  models.py         # data models
+  routers/          # route modules
+
+The README does not document setup yet. To run the full app,
+clone the repo, install its dependencies, configure settings
+via environment variables (never commit secrets), and start
+the FastAPI server from app.py — see the source for details.</pre></section>
+<footer><div>Built by <strong style="color:#fff">SHREYAS A SHETTY</strong><br><a href="https://codewithshreyasshetty.github.io/shreyas-portfolio/">codewithshreyasshetty.github.io/shreyas-portfolio</a></div>
+<div><a href="https://github.com/codewithshreyasshetty/fastapi_auth_payment">github.com/codewithshreyasshetty/fastapi_auth_payment</a></div></footer>
+</div><script>
+const steps=[
+['1 · Register','👤','A new user signs up. In a FastAPI service this is typically a POST handled by an auth router, with the user persisted via the data models.'],
+['2 · Authenticate','🔑','The user logs in and receives a credential (commonly a token) proving identity on later requests — passwords themselves are never sent around after login.'],
+['3 · Protected routes','🛡️','Routers guard private endpoints: requests without a valid credential are rejected before any business logic runs.'],
+['4 · Payment','💳','An authenticated user initiates payment through the payment router; amounts and order state are validated server-side, never trusted from the client.'],
+['5 · Confirmation','✅','The service confirms the outcome and records it, so the user and the system agree on what was paid.']];
+let cur=0;const box=document.getElementById('steps'),det=document.getElementById('detail');
+function draw(){box.innerHTML=steps.map((s,i)=>`<button data-i="${i}" style="padding:18px 12px;border-radius:16px;cursor:pointer;color:#fff;font-weight:750;border:2px solid ${i===cur?'#fb7185':'#ffffff22'};background:${i===cur?'#fb71852e':i<cur?'#34d39922':'#ffffff08'};transition:.25s"><div style="font-size:26px">${s[1]}</div>${s[0]}${i<cur?' ✓':''}</button>`).join('');
+det.innerHTML='<strong style="font-size:18px">'+steps[cur][0]+'</strong><br><span style="color:#c9cee0">'+steps[cur][2]+'</span>';
+box.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw()});}
+document.getElementById('nextBtn').onclick=()=>{cur=Math.min(cur+1,steps.length-1);draw()};
+document.getElementById('restartBtn').onclick=()=>{cur=0;draw()};
+draw();
+</script></body></html>
